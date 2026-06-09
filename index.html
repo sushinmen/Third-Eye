@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <!-- 기법(체크리스트): viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090b" />
+
+  <!-- 기법(체크리스트): title · description · OG(OpenGraph) · SEO -->
+  <title>제3의 눈 · THIRD EYE — 표면 너머를 보는 이야기</title>
+  <meta name="description" content="제3의 눈(THIRD EYE) — 만화 호문쿨루스에서 영감을 받은 웹 스토리텔링. 트레퍼네이션, 호문쿨루스, 그리고 사람의 진짜 형태에 관한 인터랙티브 이야기." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="제3의 눈 · THIRD EYE" />
+  <meta property="og:description" content="표면 너머를 보는 이야기 — 웹인터랙션디자인 기말 프로젝트." />
+  <meta property="og:image" content="https://media.giphy.com/media/j9d6swYZVM0gi9tp8S/giphy.gif" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- 기법(체크리스트): 파비콘 (인라인 SVG, 오프라인에서도 동작) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308090b'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='8' fill='none' stroke='%23e23b46' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23e23b46'/%3E%3C/svg%3E" />
+
+  <!-- 기법(체크리스트): 웹폰트 링크 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Serif+KR:wght@200;300;400;600;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- 기법(체크리스트): css를 별도 파일로 링크 -->
+  <link rel="stylesheet" href="css/site.css" />
+
+  <!-- FOUC 방지: JS 사용 가능 표시 -->
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+
+<body>
+  <!-- 기법(스토리텔링): 스크롤 진행 표시 -->
+  <div class="progress" data-progress aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ===================== 기법(체크리스트): header + nav (position:sticky) ===================== -->
+  <header class="nav" data-nav>
+    <a class="logo" href="#top" aria-label="제3의 눈 처음으로">
+      <!-- 기법: GIF를 로고로 사용 (밈처럼 반복되는 효과) -->
+      <span class="logo__eye">
+        <img src="https://media.giphy.com/media/j9d6swYZVM0gi9tp8S/giphy.gif" alt="" onerror="this.style.display='none'" />
+      </span>
+      <span class="logo__txt">제3의 눈</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#top">처음</a>
+      <a href="#story">이야기</a>
+      <a href="#notes">해설</a>
+      <a href="experience.html" class="nav__cta">체험 ▶</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================== HERO : 큰 글씨 + GIF (third eye) ===================== -->
+    <section class="hero" id="top">
+      <!-- 기법: third eye 를 사이키델릭 눈 GIF 로 -->
+      <div class="hero__eye" aria-hidden="true">
+        <img src="https://media.giphy.com/media/j9d6swYZVM0gi9tp8S/giphy.gif"
+             alt="제3의 눈 — 사이키델릭 눈" onerror="this.closest('.hero__eye').classList.add('no-gif')" />
+      </div>
+      <p class="hero__over mono" data-reveal>WEB INTERACTION · STORYTELLING</p>
+      <h1 class="hero__title" data-reveal>제3의 눈</h1>
+      <p class="hero__sub mono" data-reveal>THIRD&nbsp;EYE</p>
+      <p class="hero__tag" data-reveal>표면 너머를 보는 이야기<span>A story about seeing beyond the surface</span></p>
+      <a class="scrollcue" href="#story" aria-label="아래로 스크롤">SCROLL <span>↓</span></a>
+    </section>
+
+    <!-- ===================== 기법: 큰 글씨 후킹 (dark) ===================== -->
+    <section class="panel panel--dark big" id="story">
+      <div class="row">
+        <h2 class="hook" data-reveal>당신이 보는 것은<br><mark>표면</mark>일 뿐이다.</h2>
+        <p class="lead" data-reveal>웹의 이야기는 길게 읽는 것이 아니라, 빠르게 <em>‘보는’</em> 것이다. 그래서 매 순간 시선을 붙잡아야 한다.<span>On the web we don't read — we glance. So every moment must hook the eye.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== 기법: 반전 (명암대비, light) ===================== -->
+    <section class="panel panel--light big reveal-section" data-reveal>
+      <div class="row">
+        <h2 class="hook hook--xl">눈을 뜨면,<br>모든 것이 달라진다.</h2>
+        <p class="lead">밝음과 어둠의 반전은 분위기를 단숨에 전환시킨다.<span>A reversal of light and dark switches the mood in an instant.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== 기법: 전체 폭 배경 + background-attachment:fixed ===================== -->
+    <!-- 직접 만든 이미지를 쓰려면 style 의 --img 를 바꾸세요:  style="--img:url('assets/trepanation.jpg')" -->
+    <section class="panel bg-fixed bg-fixed--1" data-bg>
+      <div class="row row--center">
+        <p class="kicker mono" data-reveal>01 · THE HOLE</p>
+        <h2 class="hook" data-reveal>트레퍼네이션</h2>
+        <p class="lead lead--light" data-reveal>이마에 뚫린 작은 구멍 하나가, 보이지 않던 것을 보이게 한다.<span>A small hole bored into the forehead makes the unseen seen.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== 기법: 사각형 이미지 + figure/figcaption ===================== -->
+    <section class="panel panel--dark split" data-reveal>
+      <div class="row split__grid">
+        <figure class="shot">
+          <div class="slot" data-slot>
+            <span class="slot__eye"></span>
+            <span class="slot__hint mono">이미지 · 영상 자리<i>assets/street.jpg</i></span>
+          </div>
+          <figcaption class="mono">거리, 그리고 사람들 / the street and its people</figcaption>
+        </figure>
+        <div class="split__text">
+          <p class="kicker mono">02 · AWAKENING</p>
+          <h2 class="hook">각성</h2>
+          <p class="lead">왼쪽 눈을 감고 오른쪽 눈으로 보라. 그들의 <mark>진짜 형태</mark>가 드러난다.<span>Close your left eye, look with your right — their true shape appears.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 기법: 투명이미지 (cut-out PNG, light) ===================== -->
+    <section class="panel panel--light cutout-sec" data-reveal>
+      <div class="row cutout__grid">
+        <figure class="cutout" data-slot>
+          <!-- 투명 PNG 를 넣으세요: <img src="assets/homunculus.png" alt="호문쿨루스"> -->
+          <div class="cutout__ph"><span class="slot__hint mono">투명 PNG 자리<i>assets/homunculus.png</i></span></div>
+        </figure>
+        <div class="cutout__text">
+          <p class="kicker mono">03 · THE SHAPE</p>
+          <h2 class="hook">호문쿨루스</h2>
+          <p class="lead">사람의 마음속 상처가, 하나의 <em>형상</em>이 되어 떠오른다.<span>The wound inside a person rises up, and takes a shape.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VISION 1 : 전체 폭 배경 (dark) ===================== -->
+    <section class="panel bg-fixed bg-fixed--2 vision" data-bg>
+      <div class="row row--center">
+        <h2 class="hook hook--xl" data-reveal>지폐로 뒤덮인 남자</h2>
+        <p class="lead lead--light" data-reveal>한 장씩 떨어질 때마다, 그는 조금씩 작아진다. 텅 빈 눈으로 웃으면서.<span>With each banknote that falls he shrinks — smiling, with hollow eyes.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== VISION 2 : 사각형 이미지 (reverse split) ===================== -->
+    <section class="panel panel--dark split split--reverse" data-reveal>
+      <div class="row split__grid">
+        <figure class="shot">
+          <div class="slot" data-slot>
+            <span class="slot__eye"></span>
+            <span class="slot__hint mono">이미지 · 영상 자리<i>assets/threads.jpg</i></span>
+          </div>
+          <figcaption class="mono">실에 매달린 미소 / a smile hung on threads</figcaption>
+        </figure>
+        <div class="split__text">
+          <p class="kicker mono">04 · THE GIRL</p>
+          <h2 class="hook">웃고 있는 소녀</h2>
+          <p class="lead">수천 개의 실이 그녀의 입꼬리를 끌어올린다. 그녀는 한 번도 <mark>스스로</mark> 웃은 적이 없었다.<span>A thousand threads lift the corners of her mouth. She never once smiled on her own.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== VISION 3 : MP4 배경 영상 (climax) ===================== -->
+    <!-- 큰 배경 영상을 넣으려면 아래 <video> 의 src 를 assets/your.mp4 로 바꾸세요. -->
+    <section class="panel bg-video vision" data-reveal>
+      <video class="bg-video__media" autoplay muted loop playsinline poster="" data-video>
+        <!-- <source src="assets/mirror.mp4" type="video/mp4"> -->
+      </video>
+      <div class="bg-video__ph mono" aria-hidden="true">배경 영상 자리 · MP4<i>&lt;video src="assets/mirror.mp4"&gt;</i></div>
+      <div class="row row--center bg-video__text">
+        <p class="kicker mono" data-reveal>05 · THE MIRROR</p>
+        <h2 class="hook hook--xl" data-reveal>유리 속의 나에게는<br>얼굴이 없었다.</h2>
+        <p class="lead lead--light" data-reveal>가장 보기 두려웠던 형태는, 언제나 <mark>나 자신</mark>이었다.<span>The shape I feared to see most was always myself.</span></p>
+      </div>
+    </section>
+
+    <!-- ===================== 해설 / NOTES : 의미론적 figure/figcaption ===================== -->
+    <section class="panel panel--dark notes" id="notes" data-reveal>
+      <div class="row">
+        <header class="notes__head">
+          <p class="kicker mono">현실 · THE REAL</p>
+          <h2 class="hook">해설</h2>
+          <p class="lead">이 이야기의 바탕이 된 세 가지.<span>The three real things behind this story.</span></p>
+        </header>
+
+        <article class="note">
+          <figure class="shot shot--wide">
+            <div class="slot" data-slot><span class="slot__eye"></span><span class="slot__hint mono">천공술 삽화 · 두개골<i>assets/trepanation.jpg</i></span></div>
+            <figcaption class="mono">트레퍼네이션 / trepanation</figcaption>
+          </figure>
+          <div class="note__body">
+            <h3>01 · 트레퍼네이션 <span class="mono">TREPANATION</span></h3>
+            <p>두개골에 구멍을 뚫는, 인류에게 알려진 가장 오래된 외과 수술 중 하나. 신석기 시대 두개골에서도 흔적이 발견된다. 과거엔 두통·간질·정신 질환을 치료하거나 머릿속의 ‘악령’을 내보내기 위해 행해졌다.</p>
+            <p class="en">One of the oldest surgeries known to humankind — boring a hole into the skull, found even in Neolithic remains, once used to release the “evil spirits” inside the head.</p>
+          </div>
+        </article>
+
+        <article class="note note--flip">
+          <figure class="shot shot--wide">
+            <div class="slot" data-slot><span class="slot__eye"></span><span class="slot__hint mono">대뇌 호문쿨루스 모형<i>assets/homunculus.jpg</i></span></div>
+            <figcaption class="mono">호문쿨루스 / homunculus</figcaption>
+          </figure>
+          <div class="note__body">
+            <h3>02 · 호문쿨루스란? <span class="mono">THE HOMUNCULUS</span></h3>
+            <p>라틴어로 ‘작은 인간’. 16세기 연금술사 파라켈수스는 인공적으로 만든 작은 생명체를 그렇게 불렀고, 뇌과학의 ‘대뇌 호문쿨루스’는 신체 비중대로 일그러진 인간 모형이다. 둘 다 ‘숨겨진 진짜 형태’라는 주제와 닿아 있다.</p>
+            <p class="en">Latin for “little human” — both the alchemist's artificial being and neuroscience's distorted “cortical homunculus” echo this story's theme: the hidden true shape of a person.</p>
+          </div>
+        </article>
+
+        <article class="note">
+          <figure class="shot shot--wide">
+            <div class="slot" data-slot><span class="slot__eye"></span><span class="slot__hint mono">만화 표지 · 한 컷<i>assets/manga.jpg</i></span></div>
+            <figcaption class="mono">만화 호문쿨루스 / the manga</figcaption>
+          </figure>
+          <div class="note__body">
+            <h3>03 · 만화 《호문쿨루스》 <span class="mono">THE MANGA</span></h3>
+            <p>야마모토 히데오(山本英夫)가 2003–2011년 《빅코믹 스피리츠》에 연재한 심리 스릴러, 전 15권. 노숙자 출신 ‘나코시’는 트레퍼네이션 이후 사람들의 마음속 상처가 형상화된 ‘호문쿨루스’를 본다. 2021년 실사 영화로도 제작.</p>
+            <p class="en">A psychological thriller by Hideo Yamamoto (2003–2011, 15 volumes). This web experience is inspired by its world.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== CTA : 인터랙티브 버전 ===================== -->
+    <section class="panel panel--cta" data-reveal>
+      <div class="row row--center">
+        <h2 class="hook">이 이야기를 직접 걸어보시겠습니까?</h2>
+        <p class="lead">선택하며 나아가는 인터랙티브 버전이 준비되어 있다.<span>A choice-based interactive version awaits.</span></p>
+        <a class="btn" href="experience.html">
+          <span>제3의 눈을 연다</span>
+          <span class="mono">▶ ENTER THE EXPERIENCE</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 기법(체크리스트): footer ===================== -->
+  <footer class="foot">
+    <div class="row foot__grid">
+      <p class="foot__brand">제3의 눈 · THIRD EYE</p>
+      <p class="mono">웹인터랙션디자인 · FINAL PROJECT · <span data-year>2026</span></p>
+      <p class="foot__credit">영감 · 山本英夫 《호문쿨루스》　|　EYE GIF · <a href="https://giphy.com/gifs/trippy-psychedelic-eye-j9d6swYZVM0gi9tp8S" target="_blank" rel="noopener">GIPHY</a></p>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>
